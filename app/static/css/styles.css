@@ -1,0 +1,639 @@
+/* General Styles */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #191616;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.header-center h1 {
+    color: #e50914;
+    font-size: 2rem;
+    margin: 0;
+}
+
+.btn-header {
+    background-color: #e50914;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-header:hover {
+    background-color: #f40612;
+}
+
+/* Main Content Styles */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    color: #e50914;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: hwb(0 0% 89%);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Netflix-Themed Login/Signup Pages */
+.auth-container {
+    background: #140101;
+    padding: 40px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.auth-container h1 {
+    color: #e50914;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.auth-container .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-container .form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.auth-container .form-group input:focus {
+    border-color: #e50914;
+    outline: none;
+}
+
+.auth-container .btn-primary {
+    background-color: #e50914;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.auth-container .btn-primary:hover {
+    background-color: #f40612;
+}
+
+.auth-container p {
+    color: hsl(0, 16%, 94%);
+}
+
+.auth-container p a {
+    color: #e50914;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-container p a:hover {
+    color: #f40612;
+}
+
+/* Petition Grid Styles */
+.petition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .petition-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.petition-item {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.petition-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.petition-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.petition-item h2 {
+    color: #e50914;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.petition-item p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.signature-count {
+    font-size: 0.9rem;
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+/* View Details Page */
+.petition-details {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.petition-details h1 {
+    color: #e50914;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.petition-details .lead {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.petition-details .signature-count {
+    font-size: 1.2rem;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.petition-details img {
+    max-height: 400px;
+    width: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    color: white;
+}
+
+.btn-header, .btn-primary {
+    background-color: #e50914;
+}
+
+.btn-success {
+    background-color: #28a745;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn:focus, .btn-header:focus, .btn-primary:focus, .btn-success:focus {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+}
+
+a:focus {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+}
+
+/* Footer */
+.footer {
+    background-color: #191616;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
+
+/* Admin Dashboard Specific Styles */
+.users-section {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.users-section h2 {
+    color: #e50914;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-table th, .user-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.user-table th {
+    background-color: #e50914;
+    color: white;
+    font-weight: bold;
+}
+
+.user-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.user-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.user-table .btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.user-table .btn-danger {
+    background-color: #dc3545;
+}
+
+.user-table .btn-danger:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+.user-table .btn-success {
+    background-color: #28a745;
+}
+
+.user-table .btn-success:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.user-table .btn-warning {
+    background-color: #ffc107;
+}
+
+.user-table .btn-warning:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+}
+
+/* Petitions Section */
+.petitions-section {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.petitions-section h2 {
+    color: #e50914;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.petition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.petition-item {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.petition-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.petition-item h3 {
+    color: #e50914;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.petition-item p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.signature-count {
+    font-size: 0.9rem;
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+/* Responsive Design for Petitions */
+@media (max-width: 768px) {
+    .petition-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .petition-item {
+        padding: 15px;
+    }
+
+    .petition-item h3 {
+        font-size: 1.3rem;
+    }
+
+    .petition-item p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Create Petition Page Styles */
+.create-petition-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.create-petition-container h1 {
+    color: #e50914;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.create-petition-container .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.create-petition-container .form-group label {
+    display: block;
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.create-petition-container .form-group input,
+.create-petition-container .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.create-petition-container .form-group input:focus,
+.create-petition-container .form-group textarea:focus {
+    border-color: #e50914;
+    outline: none;
+}
+
+.create-petition-container .form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.create-petition-container .btn-primary {
+    background-color: #e50914;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.create-petition-container .btn-primary:hover {
+    background-color: #f40612;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .create-petition-container {
+        padding: 20px;
+    }
+
+    .create-petition-container h1 {
+        font-size: 2rem;
+    }
+
+    .create-petition-container .form-group input,
+    .create-petition-container .form-group textarea {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .create-petition-container .btn-primary {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Social Media Sharing Buttons */
+.social-share {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.social-share p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.btn-social {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 4px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-social.facebook {
+    background-color: #3b5998;
+}
+
+.btn-social.twitter {
+    background-color: #1da1f2;
+}
+
+.btn-social.linkedin {
+    background-color: #0077b5;
+}
+
+.btn-social:hover {
+    opacity: 0.9;
+}
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    color: #28a745;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #000;
+}
+/* Cookie Consent Banner Styles */
+.cookie-consent {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #191616;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cookie-consent p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.cookie-consent a {
+    color: #e50914;
+    text-decoration: none;
+}
+
+.cookie-consent a:hover {
+    text-decoration: underline;
+}
+
+.btn-cookie {
+    background-color: #e50914;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cookie:hover {
+    background-color: #f40612;
+}

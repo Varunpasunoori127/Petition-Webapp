@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-center">
+            <h1>Welcome to the Admin Dashboard</h1>
+        </div>
+        <div class="header-right">
+            <a href="{{ url_for('auth.logout') }}" class="btn-header">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="mt-4">All Petitions</h2>
+        <div class="petition-grid">
+            {% for petition in petitions %}
+            <div class="petition-item">
+                <h3>{{ petition.title }}</h3>
+                <p>{{ petition.description }}</p>
+                <p><strong>Email:</strong> {{ petition.email }}</p>
+                <p><strong>Phone:</strong> {{ petition.phone }}</p>
+                <p class="signature-count">Signatures: {{ petition.signatories|length }}</p>
+                <p>Status: 
+                    <strong class="{{ 'text-success' if petition.is_approved else 'text-warning' }}">
+                        {{ 'Approved' if petition.is_approved else 'Pending' }}
+                    </strong>
+                </p>
+
+                {% if not petition.is_approved %}
+                <form method="POST" action="{{ url_for('petition.approve_petition', petition_id=petition.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-success btn-sm mb-1">Approve</button>
+                </form>
+                {% endif %}
+
+                <form method="GET" action="{{ url_for('petition.delete_petition', petition_id=petition.id) }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </div>
+            {% else %}
+                <p>No petitions found.</p>
+            {% endfor %}
+        </div>
+
+        <hr class="my-5" />
+
+        <h2>All Users</h2>
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Status</th>
+                    <th>Block/Unblock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ 'Blocked' if user.is_blocked else 'Active' }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('auth.block_user', user_id=user.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn {{ 'btn-success' if user.is_blocked else 'btn-warning' }}">
+                                {{ 'Unblock' if user.is_blocked else 'Block' }}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                    <tr><td colspan="3">No users found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Petition Platform. All rights reserved.</p>
+    </footer>
+</body>
+</html>
